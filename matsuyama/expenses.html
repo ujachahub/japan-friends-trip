@@ -4,14 +4,14 @@
 <section id="app" class="hidden"><div class="card hero"><div class="row"><b>💴 공동 경비 합계</b><span class="muted" id="sync">연결 중</span></div><div class="total" id="total">₩0</div><div class="muted">페이백을 반영한 원화 합계</div><div class="grid"><div><span class="muted">1인당 부담액</span><h2 id="each">₩0</h2></div><div><span class="muted">엔화 환산 합계</span><h2 id="yenTotal">¥0</h2></div></div><p class="muted"><span id="count">0건</span> · <span id="legacyNote">기존 내역은 보존됩니다.</span></p></div>
 <div class="card"><h2>＋ 사용 내역 입력</h2><form id="form"><label for="expenseDay">사용 날짜 (일본 현지 기준)</label><select id="expenseDay"><option value="prepaid">사전결제(12/12 이전)</option><option value="2026-12-12" selected>12/12 토</option><option value="2026-12-13">12/13 일</option><option value="2026-12-14">12/14 월</option></select><div id="prepaidDateField" hidden><label for="expenseDate">실제 결제일</label><input id="expenseDate" type="date" min="2020-01-01" max="2026-12-11" required disabled></div><label>사용처</label><input id="place" required maxlength="80" placeholder="예: 편의점 간식, 저녁 식사"><div class="grid"><div><label for="currency">결제 통화</label><select id="currency"><option value="JPY">🇯🇵 엔화 (JPY · ¥)</option><option value="KRW">🇰🇷 원화 (KRW · ₩)</option></select><label for="amount">결제 금액</label><input id="amount" type="number" min="1" max="10000000" step="1" inputmode="numeric" required placeholder="2500"></div><div><label>분류</label><select id="category"><option>식비</option><option>교통</option><option>숙소</option><option>관광</option><option>쇼핑</option><option>기타</option></select></div></div><label class="payback-choice"><input id="payback" type="checkbox"> 페이백 (입금)</label><label for="note">비고 (선택)</label><input id="note" maxlength="200" placeholder="예: 환불 사유, 정산 메모"><div class="fx-box"><p id="fxStatus" class="muted" role="status">결제일 환율을 확인하고 있습니다.</p><b id="fxPreview">금액을 입력하면 예상 환산액이 표시됩니다.</b><p class="muted">결제일 기준 참조환율입니다. 새 환율이 아직 발표되지 않았거나 휴일이면 직전 발표값을 표시합니다. 카드 청구액과는 차이가 날 수 있습니다.</p></div><button class="wide" id="save" type="submit">4명 장부에 저장</button></form><p id="saveStatus" class="status"></p></div>
 <div class="card"><div class="row"><h2>이용 내역</h2><button id="refresh" style="background:#e5f3eb">↻ 새로고침</button></div><div class="date-filters" id="dateFilters" aria-label="날짜별 경비 필터"><button type="button" class="filter active" data-date="all">전체</button><button type="button" class="filter" data-date="prepaid">사전결제(12/12 이전)</button><button type="button" class="filter" data-date="2026-12-12">12/12 토</button><button type="button" class="filter" data-date="2026-12-13">12/13 일</button><button type="button" class="filter" data-date="2026-12-14">12/14 월</button></div><div id="dailySummary"></div><form id="moveForm" hidden><label for="moveCategory">선택 내역의 새 분류</label><select id="moveCategory" required></select><button class="wide" id="moveSave">선택 항목 분류 변경</button></form><p class="status" id="editListStatus" role="status"></p><div id="entries">아직 기록이 없습니다.</div></div><p class="muted">5초마다 새 내역을 확인합니다. 결제 내역은 카드사에서 자동 수집되지 않으며 직접 입력해야 합니다. 카드번호·비밀번호는 입력하지 마세요.</p><button id="logout" style="background:#eee">🔒 이 기기 연결 해제</button></section>
-<section class="card" id="setup"><h2>연결 설정 대기</h2><p class="muted">공동 기록을 사용하려면 운영자가 Supabase 프로젝트 URL과 공개용 anon 키를 설정해야 합니다. 설정 전에는 저장 기능이 활성화되지 않습니다.</p></section><dialog id="editDialog" class="card" aria-labelledby="editTitle"><h2 id="editTitle">사용 내역 수정</h2><form id="editForm"><label for="editPlace">사용처</label><input id="editPlace" required maxlength="80"><label for="editCategory">분류</label><select id="editCategory" required></select><label for="editNote">비고 (선택)</label><input id="editNote" maxlength="200"><p id="editStatus" class="status" role="status"></p><div class="grid"><button id="closeEdit" type="button">취소</button><button id="applyEdit">저장</button></div></form></dialog></main>
+<section class="card" id="setup"><h2>연결 설정 대기</h2><p class="muted">공동 기록을 사용하려면 운영자가 Supabase 프로젝트 URL과 공개용 anon 키를 설정해야 합니다. 설정 전에는 저장 기능이 활성화되지 않습니다.</p></section><dialog id="editDialog" class="card" aria-labelledby="editTitle"><h2 id="editTitle">사용 내역 수정</h2><form id="editForm"><label for="editPlace">사용처</label><input id="editPlace" required maxlength="80"><label for="editCategory">분류</label><select id="editCategory" required></select><div class="grid"><div><label for="editCurrency">결제 통화</label><select id="editCurrency"><option value="JPY">엔화 (JPY · ¥)</option><option value="KRW">원화 (KRW · ₩)</option></select></div><div><label for="editAmount">결제 금액</label><input id="editAmount" type="number" min="1" max="10000000" step="1" inputmode="numeric" required></div></div><p class="muted" id="editFxPreview" aria-live="polite"></p><label for="editNote">비고 (선택)</label><input id="editNote" maxlength="200"><p id="editStatus" class="status" role="status"></p><div class="grid"><button id="closeEdit" type="button">취소</button><button id="applyEdit">저장</button></div></form></dialog></main>
 <script src="./expenses-config.js?v=20261128-connected"></script><script>
 (()=>{'use strict';const $=id=>document.getElementById(id), cfg=window.MATSU_EXPENSES_CONFIG||{}, ready=!!(cfg.url&&cfg.anonKey&&!cfg.url.includes('YOUR_'));$('setup').classList.toggle('hidden',ready);$('gate').classList.toggle('hidden',!ready);const yen=n=>'¥'+Number(n||0).toLocaleString('ja-JP');let code='',who='',timer=null,busy=false;const savedKey='matsu-expense-quick-connect-v1';function readSaved(){try{return JSON.parse(localStorage.getItem(savedKey)||'null')}catch{return null}}function clearSaved(){try{localStorage.removeItem(savedKey)}catch{}}function persist(){try{if($('rememberDevice').checked)localStorage.setItem(savedKey,JSON.stringify({code,who}));else clearSaved()}catch{}}const endpoint=(fn)=>cfg.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn;
 async function rpc(fn,args){const r=await fetch(endpoint(fn),{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.anonKey},body:JSON.stringify(args)});if(!r.ok){let e;try{e=await r.json()}catch{}throw Error(e?.message||'서버 오류 ('+r.status+')')}const raw=await r.text();return raw.trim()?JSON.parse(raw):null}
 const msg=(id,t,err=false)=>{$(id).textContent=t;$(id).classList.toggle('error',err)};
 let allItems=[],dateFilter='all',dateReady=false,currencyReady=false,selectedRate=null,rateSeq=0;
 const chosenEntries=new Set();
-let editId=null,moving=false;
+let editEntry=null,moving=false;
 for(const id of ['editCategory','moveCategory']){
  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='분류 선택';$(id).append(placeholder);
  for(const option of $('category').options)$(id).append(option.cloneNode(true));
@@ -140,8 +140,20 @@ async function load(){
 }
 $('dateFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-date]');if(!b)return;if(dateFilter!==b.dataset.date){chosenEntries.clear();$('moveCategory').value='';msg('editListStatus','')}
  dateFilter=b.dataset.date;for(const btn of $('dateFilters').querySelectorAll('button'))btn.classList.toggle('active',btn===b);render()});
+function showEditEstimate(){
+ const amount=Number($('editAmount').value),currency=$('editCurrency').value;
+ const rate=Number(editEntry.krw_per_jpy);
+ const original=currency==='KRW'?won(amount):yen(amount);
+ const converted=currency==='KRW'?yen(Math.round(amount/rate)):won(amount*rate);
+ $('editFxPreview').textContent=amount>0&&rate>0?original+' ≈ '+converted+' · 적용 환율일 '+editEntry.rate_date:'저장할 때 결제일 기준환율로 다시 계산합니다.';
+}
+$('editCurrency').addEventListener('change',showEditEstimate);
+$('editAmount').addEventListener('input',showEditEstimate);
 function openEdit(x){
- editId=x.id;
+ editEntry=x;
+ $('editCurrency').value=x.currency??'JPY';
+ $('editAmount').value=x.original_amount??x.amount_yen;
+ showEditEstimate();
  $('editPlace').value=x.place;
  $('editCategory').value=x.category;
  $('editNote').value=x.note??'';
@@ -153,14 +165,22 @@ $('editDialog').addEventListener('cancel',e=>{if($('applyEdit').disabled)e.preve
 $('editForm').onsubmit=async e=>{
  e.preventDefault();
  if($('applyEdit').disabled)return;
- const id=editId,place=$('editPlace').value.trim(),category=$('editCategory').value,note=$('editNote').value.trim();
+ const entry=editEntry,id=entry.id,place=$('editPlace').value.trim(),category=$('editCategory').value,note=$('editNote').value.trim();
  if(!place){msg('editStatus','사용처를 입력해 주세요.',true);return}
- $('applyEdit').disabled=true;$('closeEdit').disabled=true;
+ const amount=Number($('editAmount').value),currency=$('editCurrency').value;
+ if(!Number.isInteger(amount)||amount<1||amount>10000000){msg('editStatus','결제 금액을 확인해 주세요.',true);return}
+ const changed=amount!==Number(entry.original_amount??entry.amount_yen)||currency!==(entry.currency??'JPY');
+ $('applyEdit').disabled=true;$('closeEdit').disabled=true;msg('editStatus','저장 중…');
  try{
-  await rpc('matsu_expense_edit',{p_code:code,p_id:id,p_actor:who,p_place:place,p_category:category,p_note:note||null});
+  const args={p_code:code,p_id:id,p_actor:who,p_place:place,p_category:category,p_note:note||null};
+  let updatedAmounts={};
+  if(changed){
+   const fx=entry.krw_per_jpy!=null&&entry.rate_date?null:await rateOn(entry.expense_date);
+   updatedAmounts=await rpc('matsu_expense_edit_amount',{...args,p_amount:amount,p_currency:currency,p_rate:fx?.value??null,p_rate_date:fx?.date??null});
+  }else await rpc('matsu_expense_edit',args);
   $('editDialog').close();
   const item=allItems.find(x=>x.id===id);
-  if(item)Object.assign(item,{place,category,note});
+  if(item)Object.assign(item,{place,category,note},updatedAmounts);
   render();msg('editListStatus','수정했습니다.');await load();
  }catch(err){msg('editStatus',err.message,true)}
  finally{$('applyEdit').disabled=false;$('closeEdit').disabled=false}
