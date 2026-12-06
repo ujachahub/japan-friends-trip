@@ -5,6 +5,11 @@ alter table public.matsu_expenses
  add column if not exists is_payback boolean not null default false,
  add column if not exists note text;
 
+alter table public.matsu_expenses
+ drop constraint if exists matsu_expenses_category_check,
+ add constraint matsu_expenses_category_check
+ check (category in ('식비','교통','숙소','관광','쇼핑','기타'));
+
 create or replace function public.matsu_expense_list_details(p_code text)
 returns table(
  id uuid, place text, amount_yen integer, amount_krw integer,
@@ -41,7 +46,7 @@ begin
  then raise exception '적용 환율 날짜를 확인해 주세요'; end if;
  if char_length(trim(coalesce(p_place,''))) not between 1 and 80
  then raise exception '사용처를 입력해 주세요'; end if;
- if p_category not in ('식비','교통','관광','쇼핑','기타') then raise exception '분류가 올바르지 않습니다'; end if;
+ if p_category not in ('식비','교통','숙소','관광','쇼핑','기타') then raise exception '분류가 올바르지 않습니다'; end if;
  if char_length(trim(coalesce(p_actor,''))) not between 1 and 20 then raise exception '작성자를 선택해 주세요'; end if;
 
  if char_length(trim(coalesce(p_note,''))) > 200 then raise exception '비고는 200자까지 입력할 수 있습니다'; end if;
